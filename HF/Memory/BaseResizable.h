@@ -61,7 +61,7 @@ namespace _HF {
 		constexpr CBaseResizable(CBaseResizable<_AllocatorType>&& MoveFrom) noexcept {
 			using MoveFromType = cpp::RemoveReference<decltype(MoveFrom)>; // iirc this needs to be aliased to prevent weird errors on msvc in assertion below
 			// ensure same allocator type to prevent accidental incorrect allocator usage on existing data
-			static_assert(cpp::IsSameType<AllocatorType, typename MoveFromType::AllocatorType>, "You are fucking stupid");
+			static_assert(cpp::IsSameType<AllocatorType, typename MoveFromType::AllocatorType>, "Allocator Type Missmatch");
 
 			this->m_Items = MoveFrom.m_Items;
 			this->m_NumberOfItems = MoveFrom.m_NumberOfItems;
@@ -76,7 +76,7 @@ namespace _HF {
 		constexpr CBaseResizable& operator=(CBaseResizable<_AllocatorType>&& MoveFrom) noexcept {
 			using MoveFromType = cpp::RemoveReference<decltype(MoveFrom)>; // iirc this needs to be aliased to prevent weird errors on msvc in assertion below
 			// ensure same allocator type to prevent accidental incorrect allocator usage on existing data
-			static_assert(cpp::IsSameType<AllocatorType, typename MoveFromType::AllocatorType>, "You are fucking stupid");
+			static_assert(cpp::IsSameType<AllocatorType, typename MoveFromType::AllocatorType>, "Allocator Type Missmatch");
 
 			this->m_Items = MoveFrom.m_Items;
 			this->m_NumberOfItems = MoveFrom.m_NumberOfItems;
